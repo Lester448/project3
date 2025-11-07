@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Custom Rich Media Player</title>
+  <link rel="stylesheet" href="123.css" />
+  <script defer src="index.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Audio and Video</h1>
+      <p>Video and able to place your own Video to see it play</p>
+    </header>
+
+    <section class="player layout--split" role="group" aria-label="Custom media player">
+      <div class="media media--compact">
+        <div class="media-stage">
+          <video id="video" preload="metadata" playsinline tabindex="0">
+            <source src="mp4/rocks.mp4" type="video/mp4" />
+            <track kind="captions" srclang="en" label="English" src="vtt/rocks.en.vtt" default>
+            Sorry, your browser doesn't support embedded videos.
+          </video>
+
+          <div id="overlay" class="overlay" hidden>
+            <div class="overlay-badge">
+              <span id="statusBadge"></span>
+              <button id="resumeBtn" type="button" aria-label="Resume">Resume ▶︎</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="controls" aria-label="Media controls">
+          <div class="left">
+            <button id="playPause" aria-label="Play/Pause">▶</button>
+            <button id="rewind" aria-label="Rewind 2 seconds">⟲ 2s</button>
+            <button id="forward" aria-label="Forward 2 seconds">2s ⟳</button>
+            <button id="stop" aria-label="Stop">■</button>
+          </div>
+
+          <div class="center">
+            <span class="time">
+              <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+            </span>
+          </div>
+
+          <div class="right">
+            <label class="sr-only" for="rate">Playback speed</label>
+            <select id="rate" aria-label="Playback speed">
+              <option value="0.5">0.5×</option>
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+
+            <button id="mute" aria-pressed="false" aria-label="Mute/Unmute">🔊</button>
+            <label class="sr-only" for="volume">Volume</label>
+            <input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card tabs">
+          <div class="tablist" role="tablist" aria-label="Transcript and comments">
+            <button id="tab-subs" class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-subs">Subtitles</button>
+            <button id="tab-comments" class="tab" role="tab" aria-selected="false" aria-controls="panel-comments">Comments</button>
+          </div>
+
+          <div id="panel-subs" class="tabpanel is-active" role="tabpanel" tabindex="0">
+            <div class="subtitle-stream" id="captions"></div>
+          </div>
+
+            <div id="panel-comments" class="tabpanel" role="tabpanel" hidden tabindex="0">
+              <ul class="comments" id="commentsList"></ul>
+              <form class="comment-form" id="commentForm">
+                <input type="text" name="comment" placeholder="Add a comment…" aria-label="Add a comment" />
+                <label class="stamp"><input type="checkbox" name="stamp" checked> add timestamp</label>
+                <button type="submit" class="btn--primary">Post</button>
+              </form>
+            </div>
+        </div>
+
+        <div class="card">
+          <h3>Load New Media</h3>
+          <p><input id="filePicker" type="file" accept="video/*,audio/*" /></p>
+          <p class="status" id="status" aria-live="polite">Ready.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h3>Controls</h3>
+      <p>As the Video plays, you would be able to use the controls that you see on your screen.</p>
+    </section>
+  </div>
+</body>
+</html>
